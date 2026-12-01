@@ -23,7 +23,7 @@ The release tarball (`claude-budget-mcp-X.Y.Z.tgz`, from `npm pack`) contains on
 | [cookie](https://www.npmjs.com/package/cookie/v/0.7.2) | 0.7.2 | MIT |
 | [cookie-signature](https://www.npmjs.com/package/cookie-signature/v/1.2.2) | 1.2.2 | MIT |
 | [cors](https://www.npmjs.com/package/cors/v/2.8.6) | 2.8.6 | MIT |
-| [cross-spawn](https://www.npmjs.com/package/cross-spawn/v/7.0.6) | 7.0.6 | MIT |
+| [cross-spawn](https://www.npmjs.com/package/cross-spawn/v/7.1.2) | 7.1.2 | MIT |
 | [debug](https://www.npmjs.com/package/debug/v/4.4.3) | 4.4.3 | MIT |
 | [depd](https://www.npmjs.com/package/depd/v/2.0.0) | 2.0.0 | MIT |
 | [dunder-proto](https://www.npmjs.com/package/dunder-proto/v/1.0.1) | 1.0.1 | MIT |
@@ -572,7 +572,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### cross-spawn 7.0.6
+### cross-spawn 7.1.2
 
 MIT.
 
