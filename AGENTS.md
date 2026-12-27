@@ -10,7 +10,7 @@ License: **MIT** (`LICENSE`). Copyright line: "claude-budget-mcp contributors"; 
 
 ## How to work here
 
-- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. `nix/node-24` is the newer major CI also runs. `nix develop ./nix/reference-env -c npm test`. Each `flake.lock` is committed; Dependabot updates it.
+- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. `nix/node-24` is the newer major CI also runs. `nix develop ./nix/reference-env -c npm test`. Each `flake.lock` is committed; Dependabot updates it. `-c` takes a single executable, so use `bash -c '...'` for shell syntax.
 - TypeScript on Node.js 22+ (ESM), official MCP SDK (`@modelcontextprotocol/sdk`) as the only runtime dependency. Ask before adding a dependency. CI runs Node 22 and 24; `@types/node` stays on ^22.
 - Layout: `src/index.ts` (stdio entry), `src/server.ts` (tool registration, error mapping), `src/budget.ts` (one call = read credentials, one request, map), `src/auth.ts` (read-only `.credentials.json`), `src/usage.ts` (HTTP client and field mapping), `src/errors.ts` (error codes), `src/version.ts` (version read from `package.json` at runtime), `test/` (`node:test`, mocked fetch, synthetic fixtures in `test/fixtures/`), `scripts/smoke.mjs` (manual check with a real login).
 - **Token handling is read-only** (SPEC Q4, do not reopen): read `claudeAiOauth.accessToken`, `expiresAt` and `subscriptionType` only; never refresh, never write the credentials file, never call an auth endpoint. Never log, print or return the token, the `Authorization` header, the raw upstream body, or OS error text. stdout is the MCP channel; diagnostics go to stderr.
@@ -33,6 +33,12 @@ License: **MIT** (`LICENSE`). Copyright line: "claude-budget-mcp contributors"; 
 - **Never force-push** or rewrite pushed history; do not delete tags.
 - **No comments, reviews, label changes, closes or merges on other people's issues and PRs** unless the maintainer asked for it in the session. Exception: Dependabot PRs (see below). Opening issues for your own findings and closing them with your own commits (`Closes #n`) is fine.
 - **Never write the skip-CI token** (the word `skip` and `ci` in square brackets, or any of its variants) in a commit message, not even quoted or explained: GitHub then skips CI for that push and no release is cut. Only `release.py` puts it in its own release commits.
+
+### Verify before claiming
+
+- Run the command and cite its actual output; do not infer a result from reading code. For a bug fix, check that the test fails without the fix. State explicitly what could not be verified instead of implying it passed.
+- After any push, run `git rev-list --count origin/<branch>..HEAD` and report the branch as pushed only when it prints `0`.
+- Before `git reset --hard` or `git rebase`, record `git rev-parse HEAD`, so committed work is not lost.
 
 ### Versions and releases
 
