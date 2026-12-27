@@ -10,6 +10,9 @@ Issues and specs for this repo live as GitHub issues in `pihme/claude-budget-mcp
 - **Comment**: `gh issue comment <number> --body "..."`
 - **Labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
+- **One solution, not a menu:** write a new issue around a single approach instead of listing alternatives, unless the owner asked for options. Keep "Done when" matched to what was asked. If a real design choice is open, ask instead of putting the uncertainty into the ticket.
+- **Read all PR feedback channels:** feedback on a PR arrives in three places: PR reviews (`gh api repos/pihme/claude-budget-mcp/pulls/<n>/reviews`, timestamp `submitted_at`), issue comments (`gh api repos/pihme/claude-budget-mcp/issues/<n>/comments`, timestamp `created_at`) and inline review comments (`gh api repos/pihme/claude-budget-mcp/pulls/<n>/comments`, timestamp `created_at`). `gh pr view --json comments` returns only issue comments; always check all three.
+- **Check labels with `jq`:** use `any(. == "<label>")`, never `index("<label>")`: `index` returns a position, and `0` reads as false when the label comes first.
 
 **Who may write:** agents open issues for their own findings and close issues fixed by their own commits (`Closes #n` in the commit body). Comments, reviews, label changes or closes on other people's issues and PRs only when the maintainer asked for it in the session. Exception: Dependabot PRs, which follow the Dependabot flow in `team.md`: they arrive with `ready-for-maintainer`; Maintainer reviews the content and sets `ready-for-qa`; QA merges; decisions go to the owner with `ready-for-human`. No Dependabot PRs are handed on during a release, and release PRs from 1.0.0 on are merged only by the owner.
 
